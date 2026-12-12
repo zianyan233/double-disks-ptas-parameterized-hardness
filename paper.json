@@ -1,0 +1,19 @@
+{
+  "title": "Covering by Double Disks: Approximation and Parameterized Complexity",
+  "authors": [
+    {
+      "name": "Yuanhongde Wang"
+    }
+  ],
+  "date": "2026-12-12",
+  "status": "preprint",
+  "abstract": "We address both questions on covering by double disks from Dagstuhl Seminar 25201. For closed disks of radii 1 and 2 at prescribed access points, covering every client while maximizing the number served by small disks admits a polynomial-time approximation scheme. An exact polynomial-time algorithm or a fully polynomial-time approximation scheme would imply P=NP. Without a supplied bound on optimum small-disk support, exact fixed-parameter optimization implies FPT=W[1]. With a promised upper bound and unrestricted optimal output support, a fixed-parameter algorithm exists. The theorems are for deterministic bit complexity with rational input coordinates.",
+  "pdf": "paper/main.pdf",
+  "tex": "paper/overview.tex",
+  "doi": "10.5281/zenodo.25125895",
+  "zenodoDoi": "10.5281/zenodo.25125895",
+  "license": "MIT",
+  "version": "1.0.0",
+  "aiDisclosure": "AI assistance is disclosed in the combined paper and repository.",
+  "verification": "Lean 4.33.1 checks core approximation and reduction arguments (26 modules, 181 standard-axiom reports) and eight exact Python suites reproduce finite checks. The manuscripts supply the remaining geometric and complexity arguments; this is not an end-to-end formalization of executable algorithms."
+}

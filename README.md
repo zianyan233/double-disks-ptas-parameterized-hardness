@@ -1,5 +1,7 @@
 # Covering by double disks: approximation and parameterized complexity
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25125895.svg)](https://doi.org/10.5281/zenodo.25125895)
+
 **Yuanhongde Wang · 12 December 2026 · Two unrefereed manuscripts**
 
 [Combined PDF, 17 pages](paper/main.pdf) · [Approximation](q1) · [Optimal support](q2) · [中文：近似算法](q1/paper/proof.zh-CN.md) · [中文：参数复杂度](q2/paper/proof.zh-CN.md) · [Verification](verification/clean.log)
