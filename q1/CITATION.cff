@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this research note, its formal proofs, or its verification code, please cite this work."
+type: software
+title: "A polynomial-time approximation scheme for covering by double disks"
+authors:
+  - family-names: "Wang"
+    given-names: "Yuanhongde"
+    orcid: "https://orcid.org/0009-0002-0915-1481"
+license: MIT

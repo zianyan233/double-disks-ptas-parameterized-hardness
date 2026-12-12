@@ -1,0 +1,10 @@
+{
+  "assignments": 9712,
+  "dp_states": 601657,
+  "feasible_assignments": 3319,
+  "impossible_modes": 33,
+  "instances": 76,
+  "path_patterns": 1024,
+  "positive_modes": 43,
+  "winner_tests": 164736
+}

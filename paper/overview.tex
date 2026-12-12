@@ -1,0 +1,107 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+ \usepackage[T1]{fontenc}
+ \usepackage[utf8]{inputenc}
+\else
+ \usepackage{unicode-math}
+ \defaultfontfeatures{Scale=MatchLowercase}
+ \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\usepackage[margin=0.96in]{geometry}
+\usepackage{xcolor}
+\definecolor{navy}{RGB}{24,52,83}
+\definecolor{teal}{RGB}{0,111,111}
+\definecolor{redbrown}{RGB}{158,56,27}
+\definecolor{grayline}{RGB}{156,171,179}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=navy,citecolor=teal,urlcolor=teal,
+  pdfauthor={Yuanhongde Wang},
+  pdftitle={Covering by double disks: approximation and parameterized complexity}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\nobreak\hfill$\square$\par}
+\newcommand{\AP}{\mathcal A}
+\newcommand{\CL}{\mathcal C}
+\newcommand{\gain}{\operatorname{gain}}
+\newcommand{\OPT}{\operatorname{OPT}}
+\newcommand{\fpt}{\mathsf{FPT}}
+\newcommand{\wone}{\mathsf W[1]}
+\newcommand{\grid}{\mathcal T}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\ax}{\mathbf e}
+\newcommand{\dd}{\delta}
+\newcommand{\tool}[1]{\textsf{#1}}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{empty}
+\noindent\textcolor{teal}{\textsf{\bfseries DAGSTUHL SEMINAR 25201 \enspace / \enspace OPEN PROBLEM 5.1}}
+\par\vspace{1.8em}
+\noindent{\color{navy}\LARGE\bfseries Covering by double disks:\\[4pt]
+approximation and parameterized complexity\par}
+\vspace{1em}
+\noindent Yuanhongde Wang \enspace $\cdot$ \enspace 12 December 2026
+\par\vspace{1.5em}
+\noindent\textcolor{grayline}{\rule{\linewidth}{0.5pt}}
+\par\vspace{0.8em}
+
+\noindent\textbf{One model, two questions.}
+At each prescribed access point in the plane choose radius 1 or 2.
+The selected closed disks must cover every client. Gain counts distinct
+clients reached by at least one chosen small disk, not the number of
+small disks. We use rational coordinates and deterministic bit complexity.
+The source is Sayan Bandyapadhyay's
+\href{https://doi.org/10.4230/DagRep.15.5.64}{Dagstuhl report, \S5.1, p.~75}.
+The manuscripts below retain their own pagination.
+
+\vspace{1.3em}
+\noindent\textcolor{teal}{\textsf{\bfseries I \enspace / \enspace APPROXIMATION}}\hfill
+\textcolor{navy}{\textsf{PDF pages 2--8}}
+\par\smallskip
+\noindent\textbf{A polynomial-time approximation scheme.}
+For each fixed $\epsilon>0$ the returned feasible gain satisfies
+$\OPT\le(1+\epsilon)\gain$, unless the instance is infeasible, in which case
+the algorithm reports this. A two-guard argument makes the relevant
+site directions nearly parallel within a group. Two ranks per transverse
+pair separate the groups; the remaining interactions lie on paths.
+
+The infimum approximation factor is one. The one-unit gap in Part~II
+implies that a polynomial-time exact algorithm, or an FPTAS, would force
+$\mathsf P=\mathsf{NP}$. This does not exclude an EPTAS.
+
+\vspace{1.3em}
+\noindent\textcolor{teal}{\textsf{\bfseries II \enspace / \enspace OPTIMAL SUPPORT}}\hfill
+\textcolor{navy}{\textsf{PDF pages 9--17}}
+\par\smallskip
+\noindent\textbf{When the optimum size is not given.}
+With no support bound supplied, an exact algorithm fixed-parameter
+tractable in the number of small disks of an optimum would imply
+$\fpt=\wone$. A reduction from Clique needs a small-support guarantee
+only on negative instances. A one-sided simulation deadline then decides
+Clique. This is a conditional lower bound, not a proof that the classes differ.
+
+With a supplied promise that some optimum uses at most $k$ small disks,
+an unrestricted-output optimizer is FPT in $k$. Testing this promise
+or imposing a hard budget is $\wone$-hard. These are distinct algorithmic
+requirements.
+
+\vfill
+\noindent\textcolor{grayline}{\rule{\linewidth}{0.5pt}}
+\par\smallskip
+\noindent\small\textbf{Verification.}
+The supporting materials contain 26 Lean modules, two combined checks
+and eight exact finite test suites. Lean verifies core structural and
+algebraic results at explicit interfaces. The geometry connecting the
+interfaces and the algorithmic cost models also use ordinary proofs.
+The mathematical claims are not a single end-to-end machine-checked
+theorem. AI tools assisted in the research and writing. These manuscripts
+have not undergone external peer review.
+\end{document}

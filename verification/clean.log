@@ -1,0 +1,3 @@
+q1 PASS: 102 Lean declarations; 5 exact suites; log SHA256 4a8a5800ea9600fbc078efbec8860db5f3525bf5f76141ff2c5c2b9b9aa8affa
+q2 PASS: 79 Lean declarations; 3 exact suites; log SHA256 2351bd113502bc453a3e17bfbf0d20ff169b531013463d5612112463c0e8e225
+Combined PASS: 181 axiom reports and 8 exact suites, both outputs byte-identical

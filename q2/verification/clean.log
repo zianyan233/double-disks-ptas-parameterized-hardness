@@ -1,0 +1,100 @@
+Lean 4.33.1; clean local build; warnings are errors
+DiskSentinel.lean OK 5
+'UniformDisk.Sentinel.rank_inj' depends on axioms: [propext, Quot.sound]
+'UniformDisk.Sentinel.full' depends on axioms: [propext, Quot.sound]
+'UniformDisk.Sentinel.mono' depends on axioms: [propext, Quot.sound]
+'UniformDisk.Sentinel.freeze' depends on axioms: [propext, Quot.sound]
+'UniformDisk.Sentinel.grid_iff_clique' depends on axioms: [propext, Classical.choice, Quot.sound]
+DiskDomains.lean OK 2
+'UniformDisk.Sentinel.pairs_iff' does not depend on any axioms
+'UniformDisk.Sentinel.index_coord' depends on axioms: [propext, Classical.choice, Quot.sound]
+DiskMicro.lean OK 11
+'UniformDisk.fine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformDisk.Fine.offsets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformDisk.Fine.movement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformDisk.Fine.own' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformDisk.Fine.other' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformDisk.Fine.locked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformDisk.Fine.unlocked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformDisk.Fine.away' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformDisk.Fine.arc_movements' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformDisk.Fine.link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformDisk.Fine.cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+DiskHalf.lean OK 3
+'UniformDisk.Fine.gap_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformDisk.Fine.cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformDisk.Fine.exterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+DiskTable.lean OK 4
+'UniformDisk.Macro.inventory' depends on axioms: [propext, Quot.sound]
+'UniformDisk.Macro.separation' depends on axioms: [propext]
+'UniformDisk.Macro.certificate' depends on axioms: [propext, Quot.sound]
+'UniformDisk.Macro.periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+DiskDrift.lean OK 4
+'UniformDisk.Macro.all_masks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformDisk.Macro.masks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformDisk.Macro.near_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformDisk.Macro.outside_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+DoubleDisksScore.lean OK 9
+'Dbl.Force.Network.group_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dbl.Force.Network.phases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dbl.Force.Network.total_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dbl.Force.Network.active_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dbl.Force.Network.idle_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dbl.Force.Network.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dbl.Force.Network.force' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dbl.Force.Network.improves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dbl.Force.Network.ties' depends on axioms: [propext, Classical.choice, Quot.sound]
+DoubleDisksGrid.lean OK 5
+'Dbl.Force.Grid.walk' depends on axioms: [propext]
+'Dbl.Force.Grid.connected' depends on axioms: [propext, Quot.sound]
+'Dbl.Force.Grid.negative_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dbl.Force.Grid.fall_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dbl.Force.Grid.fall_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+DoubleDisksClients.lean OK 5
+'Dbl.Force.Grid.safe_play' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dbl.Force.Grid.negative_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dbl.Force.Grid.group_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dbl.Force.Grid.reward_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dbl.Force.Grid.idle_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+DoubleDisksInstance.lean OK 11
+'Dbl.Force.Grid.Layout.base_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dbl.Force.Grid.Layout.tie' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dbl.Force.Grid.Layout.backup_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dbl.Force.Grid.Layout.better' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dbl.Force.Grid.Layout.win' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dbl.Force.Grid.Layout.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dbl.Force.Grid.Layout.has_best' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dbl.Force.Grid.Layout.strict_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dbl.Force.Grid.Layout.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dbl.Force.Grid.Layout.no_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dbl.Force.Grid.Layout.no_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+DoubleDisksRuntime.lean OK 5
+'Dbl.Force.Clock.one_sided_probe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dbl.Force.Clock.le_envelope' depends on axioms: [propext, Quot.sound]
+'Dbl.Force.Clock.one_sided' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dbl.Force.Clock.deadline_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dbl.Force.Clock.bounded_no' depends on axioms: [propext, Classical.choice, Quot.sound]
+DoubleDisksMinimum.lean OK 6
+'Dbl.Force.Grid.Layout.has_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dbl.Force.Grid.Layout.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dbl.Force.Grid.Layout.minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dbl.Force.Grid.Layout.no_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dbl.Force.Grid.Layout.unknown_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dbl.Force.Grid.Layout.unknown_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+DiskActivation.lean OK 3
+'UniformDisk.Activation.profile_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformDisk.Activation.tag_inj' depends on axioms: [propext, Quot.sound]
+'UniformDisk.Activation.freeze' depends on axioms: [propext, Classical.choice, Quot.sound]
+DiskTransfer.lean OK 3
+'UniformDisk.Activation.decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformDisk.Activation.source_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformDisk.Activation.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+Test.lean OK 3
+'UniformDisk.Activation.source_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformDisk.Activation.unique_and_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformDisk.Activation.uniform_any' depends on axioms: [propext, Classical.choice, Quot.sound]
+14 modules + Test; 79 distinct reports; axioms: Classical.choice, Quot.sound, propext
+extension_check.py OK: 79a83c86a676ee13a8c119cb2dbb4f2c20c4002cc8ef6fcba26198bbd651489f
+score_audit.py OK: b9c47ffc73171b3b12f2d01a2844110c2ba9afcf526b702032fe1c35bf29fb70
+geometry_audit.py OK: 4e5f3a9aeeb6b453e51f9fe0fbf525bb1da2e82283e99e75e5c400d3b42147ab
+PASS

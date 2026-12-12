@@ -1,0 +1,837 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+ \usepackage[T1]{fontenc}
+ \usepackage[utf8]{inputenc}
+\else
+ \usepackage{unicode-math}
+ \defaultfontfeatures{Scale=MatchLowercase}
+ \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\usepackage[margin=0.96in]{geometry}
+\usepackage{xcolor}
+\definecolor{navy}{RGB}{24,52,83}
+\definecolor{teal}{RGB}{0,111,111}
+\definecolor{redbrown}{RGB}{158,56,27}
+\definecolor{grayline}{RGB}{156,171,179}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=navy,citecolor=teal,urlcolor=teal,
+  pdfauthor={Yuanhongde Wang},
+  pdftitle={When the optimum size is not given: a parameter separation for double disks}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\nobreak\hfill$\square$\par}
+\newcommand{\AP}{\mathcal A}
+\newcommand{\CL}{\mathcal C}
+\newcommand{\gain}{\operatorname{gain}}
+\newcommand{\OPT}{\operatorname{OPT}}
+\newcommand{\fpt}{\mathsf{FPT}}
+\newcommand{\wone}{\mathsf W[1]}
+\newcommand{\grid}{\mathcal T}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\ax}{\mathbf e}
+\newcommand{\dd}{\delta}
+\newcommand{\tool}[1]{\textsf{#1}}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\raggedbottom
+\title{\color{navy}\bfseries When the optimum size is not given:\\[2pt]
+a parameter separation for double disks}
+\author{Yuanhongde Wang}
+\date{12 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+At each prescribed access point select radius 1 or 2, covering all clients
+and maximizing the number of distinct clients covered at radius 1. We
+show that a deterministic exact optimizer receiving only the instance,
+with running time fixed-parameter tractable in the number of small
+disks in a global optimum, would give an FPT algorithm for Clique.
+Even returning just the optimum value suffices. The reduction uses
+distinct rational locations and unweighted clients. On negative source
+instances the optimum assignment is unique and has small support; on
+positive instances the optimum gain is larger by one. This asymmetry
+is enough by a one-sided timeout argument. In contrast, given an upper
+bound on the support of some optimum as a promise, the unrestricted
+optimization problem is FPT. Requiring the solution itself to satisfy a
+supplied bound is a different, $\wone$-hard problem.
+\end{abstract}
+
+\section{Which parameter is available?}
+
+Sayan Bandyapadhyay, Dagstuhl Seminar 25201, \S5.1, Question 2
+\cite[p.~75]{report}, asks:
+\begin{quote}\itshape
+Is the problem FPT in the number of radius 1 disks in an optimal solution?
+\end{quote}
+The question does not specify the input convention for this number.
+That distinction changes the answer. The related paper of Bandyapadhyay
+and Mitchell \cite[\S3, p.~7:9]{wads} introduces a supplied parameter in
+terms of \emph{large} disks; its Lemma~19 and Theorem~20 use a large-disk
+budget for feasibility. Neither the parameter nor that feasibility test
+is the small-disk optimization question considered here.
+
+Let $\AP$ be the finite set of access points and $\CL$ the finite set of
+clients. The disks are closed. Identify an assignment with the subset
+$S\subseteq\AP$ receiving radius 1, called its \emph{support}. Every other
+access point receives radius 2. A feasible assignment covers every client.
+The quantities of interest are
+\[
+ g(S)=|\{p\in\CL:\exists a\in S,\ \|p-a\|\le1\}|,\quad
+ \OPT(I)=\max_{S\text{ feasible}}g(S),
+\]
+\[
+ \kappa(I)=\min\{|S|:S\text{ feasible},\ g(S)=\OPT(I)\}.
+\]
+We take $\kappa$ on feasible inputs; infeasibility can be detected by
+trying all large disks. Write $|I|$ for the binary encoding length. Unless
+otherwise specified, the model is deterministic bit complexity with rational
+input coordinates.
+
+\begin{theorem}[Unknown optimum support]\label{th:main}
+Suppose a single algorithm, given only $I$, outputs $\OPT(I)$ on every
+feasible instance in time $f(\kappa(I))|I|^c$, for a computable function
+$f$ and a constant $c$. Then $\fpt=\wone$. The implication still holds if
+$\kappa(I)$ is replaced by the support size of any chosen optimum,
+including the largest one. It holds even when all access points and
+clients have mutually distinct locations.
+\end{theorem}
+
+An algorithm returning an optimal assignment also supplies its value by
+a polynomial-time scan. We give a conditional barrier, not an unconditional
+separation of complexity classes or a lower bound in an unrestricted
+real RAM. In particular, the proof is \emph{not} a many-one reduction
+bounding the optimum support on both answers.
+
+\begin{theorem}[A supplied bound]\label{th:supplied}
+Given $I$ and $k$ with the promise $\kappa(I)\le k$, the unrestricted
+optimum and an assignment attaining it can be found in deterministic
+FPT time in $k$. The assignment need not have support at most $k$.
+Testing the promise, or instead asking whether support at most $k$ can
+achieve full gain, is $\wone$-hard.
+\end{theorem}
+
+Appendices~\ref{app:extension} and~\ref{app:budget} prove
+Theorem~\ref{th:supplied}. Its positive algorithm need not detect a
+false promise. For instance, there is no contradiction if it returns
+the fallback value constructed below when the true answer is one larger.
+Theorem~\ref{th:main} concerns a solver required to return the true answer
+on \emph{all} inputs, with no parameter supplied. We leave the approximation
+question of the seminar report aside.
+
+\paragraph{Why the objective matters.}
+Discarding clients already within distance 1 of some site is legitimate
+for the feasibility constraints but not for scoring. Put sites at
+$(-3,0),(0,0),(3,0)$ and clients at the same three locations plus
+$(0,\pm1),(\pm 3/2,0)$. Both outer disks can be small, giving gain 2;
+the central disk alone gives gain 3. Minimizing the number of large disks
+need not maximize gain. This example is separate from the reduction,
+where even cross-type coincidences are avoided.
+
+\section{A one-sided reduction}
+
+We reduce from parameterized Clique, with target clique size $r$. We
+use the standard $\wone$-completeness of this source problem
+\cite{pc}. For nontrivial inputs take $2\le r\le n$ and a simple graph
+on $[n]=\{1,\ldots,n\}$ having at least one edge. Remove isolated vertices
+and reindex if needed; if fewer than $r$ vertices remain, reject directly.
+This ensures that $n$ is bounded polynomially in the source encoding
+even if its original value was specified in binary.
+
+\begin{lemma}[Gap construction]\label{lem:gap}
+In polynomial time one can construct a feasible double-disk instance $I$
+and integer $L$, putting $s=2r+2$, such that
+\begin{enumerate}
+\item if the graph has an $r$-clique, then $\OPT(I)=L+1$;
+\item otherwise $\OPT(I)=L$ and the unique optimal assignment has
+support $10s^2-2s$.
+\end{enumerate}
+\end{lemma}
+
+\noindent The construction and proof of Lemma~\ref{lem:gap} occupy
+Sections~\ref{sec:grid}--\ref{sec:geometry}. The asymmetric statement
+is deliberate.
+
+\begin{proof}
+\textit{(Theorem~\ref{th:main}, assuming Lemma~\ref{lem:gap}.)}
+Run the alleged optimizer for at most
+\[
+ D=\max_{0\le j\le 10s^2} f(j)\, |I|^c
+\]
+steps. A completed run is accepted exactly when the reported gain
+exceeds $L$. A timeout is accepted as a \emph{yes} answer: on a no
+instance, every optimum has the prescribed small support, so the deadline
+cannot be exceeded. The running time on a yes instance need not itself
+be bounded in terms of $r$; the simulation is stopped at $D$. Computing
+the finite envelope of the fixed computable $f$ costs only a function
+of $r$. The polynomial size bound and ordinary simulation overhead
+therefore give an FPT decision algorithm for Clique.
+\end{proof}
+
+\section{A non-wrapping grid with one comparison per side}\label{sec:grid}
+
+A grid of side $s$ has one nonempty set $A_T\subseteq[M]^2$ of allowed
+pairs at each tile $T$. Choose one pair $(a,b)$ per tile so that $a$
+is nondecreasing to the right in a row and $b$ is nondecreasing upwards
+in a column. There are no wrap-around conditions. The row/column
+device below allows just one inequality across each common side.
+Our geometric encoding draws on the cyclic comparison construction for
+domination by Marx \cite{marx,dbkw}; the gain and support control
+will come from separate sites.
+
+\begin{lemma}\label{lem:grid}
+An $r$-clique is equivalent to such a grid tiling with
+$s=2r+2$, $M=rn$ and nonempty, pairwise locally compatible neighboring
+domains.
+\end{lemma}
+
+\begin{proof}
+Use $r$ adjacent pairs of internal rows, each a main row followed
+upwards by a companion, and $r$ analogous pairs of internal columns,
+main then companion to the right. The first and last rows and columns
+are sentinels. At all internal intersections allow $[n]^2$, except
+at main row $i$ and main column $j$: require $a=b$ if $i=j$ and
+require the edge $\{a,b\}$ otherwise, in either orientation.
+
+On the left and right boundaries of row pair $i$, let $a$ range over
+$[n]$. Put $b=(i-1)n$ plus the entry of the following table.
+\[
+\begin{array}{c|cc}
+ &\text{left}&\text{right}\\ \hline
+ \text{main}&n+1-a&a\\
+ \text{companion}&a&n+1-a
+\end{array}
+\]
+Use the transpose at the bottom and top of column pairs, interchanging
+$a,b$. At the four corners put $a=1$ on the left and $a=M$ on the
+right, $b=1$ at the bottom and $b=M$ at the top.
+
+The left boundary forces the two first coordinates of a row pair to sum
+to at least $n+1$; the right forces their sum to be at most $n+1$.
+Since neither can decrease, each is constant along its row. The same
+holds for second coordinates down each column. The main diagonal now
+selects a clique. Conversely, put the chosen clique vertices on main
+rows and columns and their complements $n+1-a$ on the companions.
+The sentinel prescriptions satisfy all remaining comparisons because
+successive pairs of sentinel entries use successive disjoint blocks
+of $n$ values.
+
+For the later fallback assignment it matters that each individual
+neighboring pair admits a compatible choice. Within an internal row,
+restricted main--main tiles are not adjacent. Every other first-coordinate
+projection there is $[n]$, including the left and right ends. On a
+sentinel row the projections are successive intervals of size $n$, each
+repeated twice, with exterior endpoints 1 and $M$. The vertical argument
+is the transpose.
+\end{proof}
+
+
+\section{How to make the fallback cheap}\label{sec:score}
+
+First specify the exact incidences that the coordinates must implement.
+A \emph{reward client} has a listed nonempty set of small-disk neighbors.
+It is always covered, and contributes one unit precisely when at least
+one listed neighbor is small. A \emph{test client} has no small-disk
+neighbor. Its listed large-disk neighbors must include at least one
+large site. No client is weighted.
+
+For each tile make eight blocks, two per side in clockwise order.
+Each block has one label site for each allowed pair of its tile, numbered
+$q=(a-1)M+b$; put $N=M^2$. It also has a fallback site $F$. Make one
+hub $B$ and four rim sites $R$ per tile, one rim per side. For each
+common side make one bridge site $G$. There is an auxiliary bipartite
+graph:
+\begin{itemize}
+\item The positive vertices are $B,R$; the negative vertices are $F,G$.
+The signs do not specify the radius.
+\item Each $F$ is linked to its hub and its side's rim. Each $G$ is
+linked to the two rims of its common side.
+\end{itemize}
+This graph is connected: inside a tile every rim has a path to the hub,
+and each neighboring pair of tiles is joined through a bridge. Each
+negative vertex has degree two.
+
+\begin{figure}[ht]
+\centering
+\begin{minipage}[c]{0.48\textwidth}
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(204,227)
+\color{grayline}\linethickness{0.6pt}
+\qbezier(102,154)(97,185)(92,216)
+\qbezier(102,96)(82,128)(62,160)
+\qbezier(62,160)(82,157)(102,154)
+\qbezier(102,96)(122,128)(142,160)
+\qbezier(142,160)(122,157)(102,154)
+\qbezier(102,96)(134,116)(166,136)
+\qbezier(166,136)(163,116)(160,96)
+\qbezier(102,96)(134,76)(166,56)
+\qbezier(166,56)(163,76)(160,96)
+\qbezier(102,96)(122,64)(142,32)
+\qbezier(142,32)(122,35)(102,38)
+\qbezier(102,96)(82,64)(62,32)
+\qbezier(62,32)(82,35)(102,38)
+\qbezier(102,96)(70,76)(38,56)
+\qbezier(38,56)(41,76)(44,96)
+\qbezier(102,96)(70,116)(38,136)
+\qbezier(38,136)(41,116)(44,96)
+\put(102,96){\color{navy}\makebox(0,0){\large$\bullet$}}
+\put(92,216){\color{redbrown}\makebox(0,0){$\bullet$}}
+\put(103,215){\color{redbrown}\makebox(0,0)[l]{$G$}}
+\put(102,154){\color{navy}\makebox(0,0){\large$\bullet$}}
+\put(62,176){\color{teal}\makebox(0,0){$\Box$}}
+\put(62,160){\color{redbrown}\makebox(0,0){$\bullet$}}
+\put(142,176){\color{teal}\makebox(0,0){$\Box$}}
+\put(142,160){\color{redbrown}\makebox(0,0){$\bullet$}}
+\put(102,176){\color{navy}\makebox(0,0){$\times$}}
+\put(182,176){\color{navy}\makebox(0,0){$\times$}}
+\put(160,96){\color{navy}\makebox(0,0){\large$\bullet$}}
+\put(182,136){\color{teal}\makebox(0,0){$\Box$}}
+\put(166,136){\color{redbrown}\makebox(0,0){$\bullet$}}
+\put(182,56){\color{teal}\makebox(0,0){$\Box$}}
+\put(166,56){\color{redbrown}\makebox(0,0){$\bullet$}}
+\put(182,96){\color{navy}\makebox(0,0){$\times$}}
+\put(182,16){\color{navy}\makebox(0,0){$\times$}}
+\put(102,38){\color{navy}\makebox(0,0){\large$\bullet$}}
+\put(142,16){\color{teal}\makebox(0,0){$\Box$}}
+\put(142,32){\color{redbrown}\makebox(0,0){$\bullet$}}
+\put(62,16){\color{teal}\makebox(0,0){$\Box$}}
+\put(62,32){\color{redbrown}\makebox(0,0){$\bullet$}}
+\put(102,16){\color{navy}\makebox(0,0){$\times$}}
+\put(22,16){\color{navy}\makebox(0,0){$\times$}}
+\put(44,96){\color{navy}\makebox(0,0){\large$\bullet$}}
+\put(22,56){\color{teal}\makebox(0,0){$\Box$}}
+\put(38,56){\color{redbrown}\makebox(0,0){$\bullet$}}
+\put(22,136){\color{teal}\makebox(0,0){$\Box$}}
+\put(38,136){\color{redbrown}\makebox(0,0){$\bullet$}}
+\put(22,96){\color{navy}\makebox(0,0){$\times$}}
+\put(22,176){\color{navy}\makebox(0,0){$\times$}}
+\put(142,216){\color{navy}\makebox(0,0){$\triangle$}}
+\end{picture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.48\textwidth}
+\small
+{\color{navy}\textbf{One tile and its upper link}}\\[5pt]
+{\color{navy}$\bullet$}\quad Hub $B$ and four rims $R$\\[3pt]
+{\color{redbrown}$\bullet$}\quad Eight fallbacks $F$ and one $G$\\[3pt]
+{\color{teal}$\Box$}\quad Block of label sites\\[3pt]
+{\color{navy}$\times$}\quad Cyclic comparison clients\\[3pt]
+{\color{navy}$\triangle$}\quad Comparison to the tile above\\[8pt]
+The gray segments represent pair constraints, not physical contacts.
+Each fallback participates in two constraints. Keeping all fallbacks
+small covers all private rewards; a one-unit bonus can defeat this
+assignment only if every tile changes phase.
+\end{minipage}
+\caption{Nominal locations before the small displacements. Only one
+intertile link is shown. Comparison marks represent clusters.}
+\end{figure}
+
+\paragraph{Rewards.}
+Each positive site has twice its degree in exclusive reward clients,
+plus one bonus client exclusive to the hub of the lower-left tile.
+Each $G$ has four exclusive rewards. Each $F$ has two exclusive rewards.
+For every label site make two distinct private reward clients with that
+label and its own $F$ as their only small-disk neighbors.
+
+\paragraph{Tests.}
+The complete list of required large-disk incidences is as follows.
+\begin{enumerate}
+\item For each edge of the auxiliary graph, one test sees just its endpoints.
+\item One forcing test per block sees all of its labels and no other sites.
+\item A lock test for each label sees the label itself, its own $F$ and the
+$F$ of the adjacent block around the same corner.
+\item For every pair of consecutive blocks in the eight-cycle, and
+$j=0,\ldots,N$, a test sees the previous labels $q>j$ and current labels
+$q\le j$. When both blocks are on the same side it sees also that side's
+rim $R$.
+\item Across a common side compare the two facing blocks with positive
+transverse displacement (upper blocks across a vertical side, right-hand
+blocks across a horizontal side). For $j=0,\ldots,M$ a test sees the
+left or lower block's labels with $w\le j$ and the right or upper block's
+labels with $w'>j$. Here $w=a$ for a step to the right and $w=b$ for
+a step upwards.
+\end{enumerate}
+
+\begin{lemma}[Two phases]\label{lem:phase}
+Write $P=2s(s-1)$ for the number of common sides and
+$A=\sum_{T\in\grid}|A_T|$. Under these incidences, the maximum gain
+equals
+\[
+ L+\mathbf 1[\text{the grid admits a tiling}],\qquad
+ L=16(A+s^2)+4P .
+\]
+Exactly one assignment has gain $L$ among feasible assignments.
+Its support is $10s^2-2s$.
+\end{lemma}
+
+\begin{proof}
+In the fallback assignment every $F,G$ is small and every other site
+is large. Edge tests, forcing tests and locks are covered. Each cyclic
+test is covered because both blocks have the same nonempty domain.
+A compatible pair of choices for each common side exists by
+Lemma~\ref{lem:grid}; hence every intertile test is covered. This
+assignment scores all private and negative-exclusive clients, yielding
+$L$, with $8s^2+P$ small disks.
+
+Remove the one bonus from the calculation and count rewards in pairs.
+Charge each positive site's incident edges one pair each, using its
+distinct exclusive clients. Group these pairs at the negative endpoints.
+For each negative vertex let $x,y$ be the indicators that its two
+positive neighbors are small, and $z$ the indicator that this negative
+vertex is large. Then $x,y\le z$. At an $F$, write $d$ for the number
+of labels and $a$ for the number of large labels. The forcing test gives
+$a\ge1$. At a $G$ use $d=a=1$ as accounting notation only.
+
+The group's contribution in pairs, including its two positive incidences,
+is
+\[
+ \begin{cases}
+ x+y+d+1,&z=0,\\
+ x+y+d-a,&z=1 .
+ \end{cases}
+\]
+At a small $F$ a private client counts once, even if its label is also
+small. At a large $F$ only the small labels earn their private pairs.
+In either case the upper bound is $d+1$, with equality exactly when
+$x=y=z$ and, if $z=1$, also $a=1$.
+
+Summing the bounds gives $L$ in clients before the bonus. Losing even
+one pair cannot be offset by the bonus. With no loss, connectivity
+forces a common phase. In the inactive phase all positives are large
+and all negatives are small; the locks force every label large, giving
+exactly the fallback. In the active phase all positives are small, all
+negatives large and exactly one label per block is large. The bonus
+raises the gain to $L+1$. The parity of the nonbonus count rules out
+any other way of tying $L$.
+
+For integers $0\le u,v\le m$, the conditions $u\le j$ or $v>j$ for
+every $j=0,\ldots,m$ are equivalent to $u\le v$ (test $j=v$).
+In the active phase the rims are small, so the cyclic tests require
+$q_{\rm current}\le q_{\rm previous}$ all around the tile. All eight
+labels coincide. The common-side tests are precisely the two monotonicity
+requirements, one for each kind of grid step. Conversely a tiling
+chooses the common large label in each tile, with all other labels small;
+the edge, forcing and lock tests are then covered as well. This proves
+the formula and uniqueness assertion.
+\end{proof}
+
+
+\section{Realizing all incidences with radii 1 and 2}\label{sec:geometry}
+
+The two scales in a label site encode different orderings. Its tangential
+displacement records the tile label $q$. Its much smaller normal displacement
+records $a$ or $b$. The quadratic part of the normal displacement cancels
+the tangential term in a radius-2 comparison, while allowing a radius-1
+client to distinguish one label from all its neighbors.
+
+\subsection{Coordinates}
+
+All finite decimals below are exact. Put
+\[
+ H=10^6(N+1)^4,\qquad h=H^{-1},\qquad
+ \delta=\frac{h^2}{100(M+1)},\qquad U=h(N+1),\qquad \eta=3U.
+\]
+The tile indexed by $(i,j)\in\{0,\ldots,s-1\}^2$ has center
+$(12+2\eta)(i,j)$. Subsequent coordinates are relative to its center.
+Index the sides by the outward unit normals $v$ pointing up, right,
+down and left, in that order. Write $t=(v_y,-v_x)$, the clockwise tangent.
+The blocks on that side have $\sigma=-1,+1$ in that order. Their nominal
+positions are $X=4v+2\sigma t$. For a label $q=(a-1)M+b$, define
+\[
+ w=\begin{cases}b&v\text{ vertical},\\a&v\text{ horizontal},\end{cases}
+ \quad
+ \ell=\begin{cases}-w&v\text{ up or right},\\
+                      w&v\text{ down or left},\end{cases}\qquad
+ u=hq,\quad e=\delta\ell,\quad z=u^2/4+e.
+\]
+Place the sites as follows:
+\[
+ B=0,\quad R=2.9v,\quad F=3.2v+2\sigma t,\quad
+ S_q=X+ut+(\eta+z)v.
+\]
+For a shared side take $v$ from the lower to the upper tile, or the left
+to the right tile. Let $e_\perp$ be the perpendicular unit vector
+pointing in the positive coordinate direction. In the lower or left
+tile's frame put $G=(6+\eta)v-0.5e_\perp$. In the other frame use the
+opposite normal and the same transverse displacement.
+
+\paragraph{Reward clients.}
+For $B,R,G$ with $d$ prescribed exclusive clients, put them at that site
+plus $(j/10^5,0)$, $j=1,\ldots,d$. The two exclusive clients of $F$
+are at $2.7v+1.8\sigma t+(j/10^5,0)$ for $j=0,1$.
+The two private clients for a label are
+\begin{equation}\label{eq:private}
+ X+\tfrac32ut+(\eta+z-1+u^2/8+\beta)v,\qquad
+ \beta\in\{h^2/8,h^2/16\}.
+\end{equation}
+
+\paragraph{Tests within blocks and on graph edges.}
+For every block, put the hub--fallback, rim--fallback and forcing tests,
+respectively, at
+\[
+ 1.36v+1.30\sigma t,\qquad 1.70v+1.10\sigma t,\qquad 5.4v+2.65\sigma t .
+\]
+For each bridge put its two edge tests at $4.45v$ in the respective
+incident frames with their own outward normals. The lock client for a label is
+\begin{equation}\label{eq:lock}
+ X+2ut+(\eta+z-2+u^2/4+h^2/8)v .
+\end{equation}
+
+\paragraph{Comparison tests.}
+For consecutive blocks write $X_-,t_-$ for the previous nominal block and
+tangent; write $X,t$ for the current ones. The common nominal comparison
+point is $Q=X_-+2t_-=X-2t$. With $t_*=t$ if the two tangents agree and
+$t_*=t_-+t$ otherwise, use
+\begin{equation}\label{eq:cycle}
+ Q+h(j+\tfrac12)t_*,\qquad 0\le j\le N.
+\end{equation}
+In particular, $Q$ has \emph{no} $\eta$ displacement.
+For a common side use the same lower/left frame as for $G$, and put
+\begin{equation}\label{eq:outer}
+ (6+\eta-\delta(j+\tfrac12))v+2e_\perp,\qquad 0\le j\le M .
+\end{equation}
+All threshold indices $j$ are integers.
+
+\subsection{The finite coarse check}
+
+We first check all distances whose nominal value is not on the relevant
+boundary. Suppress $h,\eta,\delta$ and exclusive offsets, and use
+centi-units. The nominal period is 1200. The following table specifies
+the full finite check. A row stands for all its rotations and block
+choices; $F'$ and $X'$ denote the other block at the same corner in the
+lock row. The last row uses the two facing label blocks.
+The last two columns refer to radius 1 for rewards and radius 2 for tests.
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{lrrll}
+\hline
+Client type & Locations & Radius & Inside & Boundary\\ \hline
+$B,R,G$ exclusives & 7 &1& own site & none\\
+$F$ exclusives & 8 &1& $F$ & none\\
+Private & 8 &1& $F$ & $X$\\ \hline
+Hub link & 8 &2& $B,F$ & none\\
+Rim link & 8 &2& $R,F$ & none\\
+Bridge link & 4 &2& $R,G$ & none\\
+Forcing & 8 &2& $X$ & none\\
+Lock & 4 &2& $F,F'$ & $X,X'$\\
+Straight cyclic & 4 &2& $R$ & $X_-,X$\\
+Corner cyclic & 4 &2& none & $X_-,X$\\
+Common side & 2 &2& none & $X,X'$\\ \hline
+\end{tabular}
+\end{center}
+In this table $X$ denotes the cluster of labels, not an extra site.
+All other prototypes are outside the indicated radius. Every test is
+outside radius 1 of every site.
+
+
+Here are reproducible details of this fixed integer calculation. Within
+one period the 23 site prototypes are $B$, four $R$, eight $F$, eight $X$,
+and the $G$ above and to the right. Compare each of the 65 client
+locations with these 23 prototypes. For client $c$ and site $a$ in centi-units,
+replace each component $z$ of $a-c$ by
+$((z+600)\bmod 1200)-600$, and sum the two squares. For the reward
+rows, the counts below, equal to, and above $10^4$ are respectively
+$23,8,498$. For the test rows the corresponding counts at $4\cdot 10^4$
+are $60,28,878$. The least positive squared margin inside is 1244, the
+least outside is 196, and the least margin above $10^4$ for a test is
+2100. Checking membership as well as counts requires just the following
+loop, with the positions in the table taken in the client's frame:
+\begin{quote}\small\ttfamily
+for each row instance c and site prototype a:\\
+\hspace*{1em}y := c + componentwise\_wrap(a - c)\\
+\hspace*{1em}D := squared\_norm(y - c); R := (100 * radius[c])\^{}2\\
+\hspace*{1em}if test[c]: require D >= 10100\\
+\hspace*{1em}if y in boundary[c]: require D = R\\
+\hspace*{1em}else if y in inside[c]: require D <= R - 100\\
+\hspace*{1em}else: require D >= R + 100
+\end{quote}
+The explicit list and certificate are in \tool{DiskTable.lean}; its
+periodic-lift proof checks arbitrary tile offsets. Indeed all other
+translates have an absolute component at least 600. At a finite grid
+boundary missing sites can only remove possibilities; every intended
+neighbor exists for its emitted client. In particular, all common-side
+and bridge tests are emitted only when both tiles exist.
+
+For completeness, the check is stable under the actual displacements.
+Put $W=h/(100(M+1))$. Then
+\[
+ 0<h\le U\le 10^{-6},\qquad U^2\le W,\qquad 100W\le h,\qquad
+ \delta=hW,\qquad |e|\le h^2/100,\qquad |z|\le W .
+\]
+The second inequality follows by multiplying by $100(M+1)/h$ and using
+$100(M+1)h(N+1)^2\le 1$. All within-tile displacements, including the
+exclusive clients, are less than $1/4000$ per coordinate. For tile
+steps of magnitude at most one in each coordinate, the stride correction
+adds at most $2\eta$ to each relative error, so the total relative error
+per coordinate is below $1/1000$ in physical units or $1/10$ in centi-units.
+A step of at least two in one coordinate gives a gap larger than 2
+regardless of the other coordinate.
+
+For a coordinate $x$ in centi-units changing to $y$ with
+$|x-y|\le1/10$, completing a square gives
+$1000y^2\le1001x^2+10010$ and the reverse estimate. Summing twice
+shows that a nominal squared distance at least 100 below or above
+either threshold remains strictly on the same side. This proves every
+nonboundary comparison.
+
+\subsection{The four boundary cases}
+
+Within a block use $\widehat u,\widehat z,\widehat e$ for the tested
+site and $u,z,e$ for the label naming a client. For the private client
+\eqref{eq:private}, squared distance minus 1 is
+\begin{equation}\label{eq:pcalc}
+ \tfrac32(\widehat u-u)^2-2\beta+2(\widehat e-e)
+       +(\widehat z-z-u^2/8-\beta)^2 .
+\end{equation}
+For its own label this is negative: the absolute value inside the last
+square is at most $h/8$, while $2\beta\ge h^2/8$. For any other label
+$|\widehat u-u|\ge h$ and $2|\widehat e-e|\le h^2/25$, so it is positive.
+
+For the lock \eqref{eq:lock}, squared distance minus 4 is
+\[
+ 2(\widehat u-u)^2-h^2/2+4(\widehat e-e)
+       +(\widehat z-z-u^2/4-h^2/8)^2 .
+\]
+For the same label the last square is at most $h^2/16$, and for other
+labels the first term is at least $2h^2$. Thus only the same label is
+within 2 in its block. At the other block of the corner, projection onto
+that block's outward normal gives a separation at least
+$2+3U+\widehat z-2u>2$. This is why the outward displacement $\eta$ was
+introduced.
+
+For a cyclic test put $J=h(j+1/2)$. The longitudinal distance to a current
+label is $2+u-J$, and to a previous label it is $2+J-u$, using the
+corresponding tangent in each case. The transverse absolute difference
+is at most $3U+|z|+J\le5U$. Its square is at most $25W\le h$.
+Write the longitudinal distance as $2+d$; then $|d|\ge h/2$ and
+$d\ge-1$. If $d>0$ the distance exceeds 2. If $d<0$ then
+$4d+d^2\le 3d\le-3h/2$, which dominates the transverse error.
+This is exactly the cyclic split in Section~\ref{sec:score}.
+
+Finally, viewed in a tested block's frame the exterior client is
+a distance $2+\theta$ from its outward-shifted nominal position
+$X+\eta v$ along the normal. Here $\theta=-\delta(j+1/2)$ on the
+lower/left side and $\theta=+\delta(j+1/2)$ on the upper/right side.
+The squared distance minus 4 is
+\[
+ u^2+(2+\theta-z)^2-4
+ =4(\theta-e)+(\theta-z)^2 .
+\]
+The half-step gives $|\theta-e|\ge\delta/2$, whereas
+$(\theta-z)^2\le4W^2\le\delta$. Thus coverage holds exactly when
+$\theta<e$, namely $w\le j$ on the first side and $w'>j$ on the second.
+
+\subsection{Distinctness and encoding length}
+
+The nominal positions of different site prototypes, and separately of
+different client prototypes, have periodic squared separation at least
+72 in centi-units. This is checked by the same wrapping formula. Within
+a prototype the tangent separates different labels, and the private
+copies use distinct normal offsets. The two lock families sharing a
+corner are distinct: along one normal their offsets from the nominal
+corner are greater than $2U$ for the first family and at most $2U$
+for the transverse family. Cyclic and exterior thresholds have distinct
+indices, and exclusive clients use distinct offsets. For cross-type
+coincidences, the only nominal matches between client and site prototypes
+are the $B,R,G$ exclusives with their own site; each of those is displaced
+nontrivially. All distinct nominal positions are separated by at least
+one centi-unit, more than the perturbation. This verifies the claimed
+distinctness.
+
+There are exactly $13s^2+8A+P$ sites and
+\[
+ (80+8M^2)s^2+24A+(M+11)P+1
+\]
+clients. All rational coordinates have a common denominator
+$1600(M+1)H^2$ before cancellation, including the $h^2/16$ and
+$\delta/2$ terms. Numerators and denominators need $O(\log(sM+2))$
+bits. Since $A\le s^2 M^2$, this is a polynomial construction.
+Together with Lemmas~\ref{lem:grid} and~\ref{lem:phase}, this proves
+Lemma~\ref{lem:gap} and hence Theorem~\ref{th:main}.
+
+
+\section{What is checked by machine?}
+
+The mathematical proof above does not rely on experimental discovery
+of incidences or on a numerical solver. The companion files check
+core steps independently:
+\begin{itemize}
+\item \tool{DiskSentinel} and \tool{DiskDomains} verify the non-wrapping
+grid reduction, including the two boundary conventions.
+\item \tool{DiskTable} and \tool{DiskDrift} verify the integer periodic
+certificate and displacement inequalities. \tool{DiskMicro} and
+\tool{DiskHalf} handle the real-algebraic comparisons, including all
+half-integer thresholds and the signs in the two exterior frames.
+\item The \tool{DoubleDisks} modules treat the score, grid connectivity,
+support and deadline argument. \tool{DiskActivation} and \tool{DiskTransfer}
+connect actual label profiles to the individual comparison clauses,
+then derive the equivalence with Clique.
+\end{itemize}
+
+In particular, the final Lean theorem \tool{UniformDisk.Activation.uniform}
+takes a layout with explicit incidence and payoff conditions and a
+realization interface for the domains and individual client clauses. It
+does not assume that Clique has already been encoded. The matching of
+the coordinate families to those interfaces uses the ordinary proof
+in Sections~\ref{sec:score}--\ref{sec:geometry}; the package is not a
+single formal derivation from a list of rational points to an encoded
+Turing machine. The bit-complexity claims, the external classification
+of Clique and the appendices use ordinary mathematical proofs. The
+independent integer and rational checks on finite instances are tests,
+not substitutes for the universal argument.
+
+\appendix
+\section{A supplied upper bound and unrestricted output}\label{app:extension}
+
+Assume an upper bound $k$ is given. We construct a family of feasible
+assignments such that each feasible assignment of support at most $k$
+is contained in some family member. Since gain counts a union of
+clients and is monotone under inclusion, maximizing gain over the family
+finds the unrestricted optimum when the promise holds.
+
+A client with a site at distance at most 1 is always served, but still
+matters for gain. For any other client $p$, let $E_p$ be its sites at
+distance at most 2. Feasibility says $E_p\not\subseteq S$ for all these
+clients. Reject infeasibility if an $E_p$ is empty. Put $h=k+1$, and
+retain the first $\min(h,|E_p|)$ nearest sites in $E_p$ as a cell $F_p$.
+Avoiding every whole cell implies feasibility. Conversely each feasible
+$S$ of size at most $k$ avoids every whole cell, because any shortened
+cell has size $k+1$.
+
+\paragraph{Consistent ties.}
+To realize all cells by disks on one auxiliary point set, clear
+denominators. Index sites by $i=0,\ldots,m-1$, with integer coordinates
+$(x_i,y_i)$ and clients $(u_p,v_p)$. Write $d_{ip}$ for the squared
+distance and $b_{ip}=2i(x_i-u_p)$. Take an integer $L$ strictly larger
+than zero, all $i,i^2$ and all differences $b_{ip}-b_{jp}$. Use
+auxiliary sites $(Lx_i+i,Ly_i)$ and clients $(Lu_p,Lv_p)$. Their squared
+distances $L(Ld_{ip}+b_{ip})+i^2$ preserve all strict distance orders
+by the integer gaps. The residues $i^2$ modulo $L$ break ties; abscissae
+are distinct as well. Taking initial segments in this order makes each
+$F_p$ a disk intersection with the auxiliary sites. Boundary ties cannot
+bring an originally excluded site into the cell. Neither feasibility nor
+gain is evaluated at the auxiliary coordinates.
+
+\paragraph{Owners.}
+On any remaining set $V$ use only cells wholly contained in $V$, joining
+pairs in a common such cell. This uses the shallow-pair sampling idea
+of \cite[Lemma~3]{smoro}. Select each site independently with probability
+$p_0=1/(2h)$. For each edge fix one witnessing cell. Its endpoints are
+selected and all its other sites omitted with probability at least
+$p_0^2/2$ by the union bound. Such isolated pairs form a planar graph:
+for two disjoint pairs the difference of the two disks' power functions
+(squared distance minus squared radius) is affine, with strict opposite
+signs at the respective pairs. Their segments cannot cross. A disk's
+convexity also forbids an intervening selected site on a segment.
+Consequently $|E|p_0^2/2\le 3p_0|V|$ and some vertex has degree at most
+$24h$ in every nonempty remainder. Remove such a vertex $i$, record its
+current neighbor set $L_i$, and assign to $i$ all its remaining incident
+cells. Discard those cells; never shorten them again. Every cell has an
+owner and all its other sites lie in its owner's $L_i$.
+
+\paragraph{Extension.}
+The next argument is related to independent-set covering
+\cite[\S3]{loks}, but we may not forbid all co-occurring pairs: a
+valid set can contain two members of a larger cell. Put $T=24k(k+1)$.
+Give sites distinct binary labels of width
+$d=\lfloor\log_2(m+1)\rfloor+1$. Enumerate truth sets $R$ of unions of
+at most $k$ conjunctions of at most $T$ bit literals each. Use the
+usual conventions for empty conjunction and union. For disjoint
+$S,U$ of sizes at most $k,T$, some $R$ contains $S$ and misses $U$:
+for each $i\in S$ use a conjunction requiring, for every $j\in U$, a bit
+of $i$ on which $j$ differs.
+
+From each $R$ delete simultaneously the owner of every whole cell in
+$R$. The remainder is feasible. Given a feasible $S$ of size at most $k$,
+apply separation with $U=(\bigcup_{i\in S}L_i)\mathbin{\backslash} S$.
+No $i\in S$ is deleted: otherwise its whole offending cell is in $S$,
+since $R\cap L_i\subseteq S$. This proves the extension property.
+
+There are at most $((2d+1)^T+1)^k\le(2d+1)^t$ padded descriptions for
+$t=(T+1)k+1$. With $q=\lfloor d/t\rfloor$, $d<t(q+1)\le t2^q$, so
+\[
+ (2d+1)^t\le (2t+1)^t2^{qt}\le 2(2t+1)^t(m+1).
+\]
+All remaining work per description is bounded by a function of $k$
+times a fixed polynomial in the input length, including clearing
+denominators and all direct incidence checks. The best member may use
+more than $k$ small disks. There is no promise certificate in this
+algorithm.
+
+\section{Testing the promise or imposing a budget}\label{app:budget}
+
+Use the $\wone$-hardness of Dominating Set for a given unit-disk
+representation \cite[\S3]{marx}; see also \cite[Appendix~A]{dbkw}.
+For each center $z_i$ put a site and a client at $z_i/2$. Every
+assignment is feasible. The sites receiving radius 1 dominate precisely
+the vertices whose clients count towards gain. Thus a dominating set
+of size at most $k$ exists exactly when support at most $k$ can attain
+full gain. Since the all-small assignment has full gain, this is also
+equivalent to the promise $\kappa\le k$.
+
+One can avoid coincidences here too. Merge duplicate centers, which
+represent true twins. With the halved centers expressed over a common
+denominator $D\ge1$, any distance above 1 is at least
+$\sqrt{1+1/D^2}\ge 1+1/(3D^2)$. Contract all positions by a factor
+$1-\epsilon$, $\epsilon=1/(16D^2)$, and translate all clients by
+$(\epsilon/2,0)$. All small incidences persist and no new ones are
+created. Distinct sites had separation at least $1/D$ before
+contraction. This completes the two claims in Theorem~\ref{th:supplied}.
+
+\paragraph{Disclosure.}
+This is an unrefereed research note. AI tools assisted with the
+exploration, proofs, verification code and exposition. The accompanying
+verification map distinguishes the formal statements from their
+interpretation here.
+
+
+\begin{thebibliography}{9}
+
+\bibitem{report}
+S.~Bandyapadhyay.
+Covering by Double Disks, \S5.1, p.~75, in
+\emph{Computational Geometry}, Dagstuhl Seminar 25201,
+Dagstuhl Reports 15(5), 2025.
+\href{https://doi.org/10.4230/DagRep.15.5.64}{doi:10.4230/DagRep.15.5.64}.
+
+\bibitem{wads}
+S.~Bandyapadhyay and E.~Mitchell.
+Approximation and Parameterized Algorithms for Covering with Disks of
+Two Types of Radii. WADS 2025, 7:1--7:14.
+\href{https://doi.org/10.4230/LIPIcs.WADS.2025.7}{doi:10.4230/LIPIcs.WADS.2025.7}.
+
+\bibitem{pc}
+R.~G.~Downey and M.~R.~Fellows.
+Fixed-parameter tractability and completeness II: On completeness for
+$\wone$. \emph{Theoretical Computer Science} 141 (1995), 109--131.
+\href{https://homepages.ecs.vuw.ac.nz/~downey/publications/2.pdf}{Corollary 3.2}.
+
+\bibitem{marx}
+D.~Marx. Parameterized Complexity of Independence and Domination on
+Geometric Graphs. IWPEC 2006, \S3.
+\href{https://doi.org/10.1007/11847250_14}{doi:10.1007/11847250\_14}.
+
+\bibitem{dbkw}
+M.~de Berg, S.~Kisfaludi-Bak and G.~J.~Woeginger.
+The Complexity of Dominating Set in Geometric Intersection Graphs.
+\emph{Theoretical Computer Science} 769 (2019), 18--31.
+\href{https://doi.org/10.1016/j.tcs.2018.10.007}{doi:10.1016/j.tcs.2018.10.007}.
+
+\bibitem{smoro}
+S.~Smorodinsky. Improved Bounds on Polychromatic Colorings of $t$-tuples.
+\href{https://arxiv.org/abs/2611.37720}{arXiv:2611.37720}, 2026.
+
+\bibitem{loks}
+D.~Lokshtanov, F.~Panolan, S.~Saurabh, R.~Sharma, and M.~Zehavi.
+\href{https://sites.cs.ucsb.edu/~daniello/papers/ind-covering-TALG.pdf}{Covering Small Independent Sets and Separators with Applications to Parameterized Algorithms}, \S3.
+\end{thebibliography}
+\end{document}
+

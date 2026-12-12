@@ -1,0 +1,382 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+ \usepackage[T1]{fontenc}
+ \usepackage[utf8]{inputenc}
+\else
+ \usepackage{unicode-math}
+ \defaultfontfeatures{Scale=MatchLowercase}
+ \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\usepackage[margin=0.96in]{geometry}
+\usepackage{xcolor}
+\definecolor{navy}{RGB}{24,52,83}
+\definecolor{teal}{RGB}{0,111,111}
+\definecolor{redbrown}{RGB}{158,56,27}
+\definecolor{grayline}{RGB}{156,171,179}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=navy,citecolor=teal,urlcolor=teal,
+  pdfauthor={Yuanhongde Wang},
+  pdftitle={A polynomial-time approximation scheme for covering by double disks}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\nobreak\hfill$\square$\par}
+\newcommand{\AP}{\mathcal A}
+\newcommand{\CL}{\mathcal C}
+\newcommand{\gain}{\operatorname{gain}}
+\newcommand{\OPT}{\operatorname{OPT}}
+\newcommand{\fpt}{\mathsf{FPT}}
+\newcommand{\wone}{\mathsf W[1]}
+\newcommand{\grid}{\mathcal T}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\ax}{\mathbf e}
+\newcommand{\dd}{\delta}
+\newcommand{\tool}[1]{\textsf{#1}}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\raggedbottom
+\title{\color{navy}\bfseries A polynomial-time approximation scheme\\[2pt]
+for covering by double disks}
+\author{Yuanhongde Wang}
+\date{12 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Given a finite set of access points in the plane, select radius 1 or 2
+at each so that every client is covered. The gain is the number of
+distinct clients covered by at least one radius-1 disk. We give a PTAS for
+this gain. In each bounded square, two inexpensive guard sites per
+directional group force the remaining relevant incidences into narrow
+angular intervals. A pair of ranks then separates two transverse
+intervals, without finding or approximating an intersection of unknown
+envelopes. Within each interval the two radii induce a forest of paths
+on occupied lattice cells, allowing a consistent single pass through the
+site colors. The approximation ratio has infimum one; neither an exact
+polynomial-time algorithm nor an FPTAS exists unless $\mathsf P=\mathsf{NP}$.
+\end{abstract}
+
+Sayan Bandyapadhyay asks which polynomial-time approximation is possible
+for this objective in Question~1 of Dagstuhl Seminar~25201,
+\S5.1 \cite[p.~75]{report}. Bandyapadhyay and Mitchell \cite{wads}
+give a $(2.5+\epsilon)$-approximation for the more general setting of
+two radii. Our result is for the specific radii in the seminar question.
+
+\begin{theorem}\label{thm:main}
+For each fixed $\epsilon>0$ there is a deterministic polynomial-time
+algorithm on rational point sets that reports infeasibility or returns
+a feasible assignment of radii $\{1,2\}$ with
+$\OPT\le(1+\epsilon)\gain$. A client counts once even if several small
+disks cover it.
+\end{theorem}
+
+The coupled choices at a site matter. Shifting and ordering circular arcs
+are familiar in weighted unit-disk cover \cite{li}. Here a site chosen
+to meet a compulsory request can no longer earn gain, and the loss
+depends on which other sites do so. We use nearest witnesses in the
+\emph{analysis} to control this loss; the algorithm never needs their
+weights as input.
+
+
+
+
+
+\section{Model and parameters}
+
+All disks are closed. Each site gets radius 1 (red) or 2 (blue). Every client must be reached; gain is the number of distinct clients reached by red. The all-blue assignment is feasible exactly when the instance is feasible. Test this first. A \textbf{test} is a client with no site within 1. It must see a blue site within 2. Every other client is automatically served regardless of assignments and gives one reward if it sees a red site within 1. The two types use the same site variables. No gain for blue, no double counting. Work in deterministic bit complexity on rational point sets.
+
+The automatic clients can be removed from the \emph{constraints}, not
+from the objective. For example place sites on the line at
+$0,\pm7/2$ and clients at $0,\pm1,\pm7/4,\pm7/2$.
+Both tests $\pm7/4$ are met by a blue center and red outer sites,
+giving gain two with two red sites. Making the center red forces both
+outer sites blue and gives gain three. Thus maximizing the number of
+small disks would change the answer.
+
+Fix integer $q\ge5$ and put
+\[
+ L=12q,\quad m=10^5 q,\quad h=1/(10^4qm),\quad \eta=\pi/m,\quad J=100q,\quad b=1/16.
+\]
+We obtain at least $(1-4/q)$ of optimum in polynomial time for each fixed $q$. Choosing $q\ge 4/\epsilon$ gives the maximization convention, or $q\ge4(1+\epsilon)/\epsilon$ for factor $1+\epsilon$. The constants are deliberately loose. The letter $m$ counts angular intervals, not sites.
+
+Partition the plane into squares of side $L$ by shifts $0,\ldots,L-1$ in each axis. Restrict red to the half-open interior $[0,L-5)^2$ in each translated tile, making the rest blue. Any two retained sites from different tiles have distance at least 5, so no test or reward sees retained sites in different tiles. Remove tests hit by the mandatory blue sites. The remaining problems split without double counting. Assign residual clients to the unique tile with a retained site in the relevant radius, if one exists. A test with no remaining site is impossible, a reward with none is worth zero. For every optimum reward fix one witnessing site. This site is dropped by at most a $10/L$ fraction of shifts by a union bound, and turning red to blue cannot harm feasibility. Thus some shift preserves at least $1-1/q$ of the optimum. Enumerate all shifts. Here and below an assigned reward is a client label, never a disk incidence.
+
+\section{The reduction within a bounded square}
+
+Use a tiny square grid of side $h/4$, so each cell has diameter less than $h$. The number of relevant site and client cells is bounded solely in terms of $q$, since all remaining clients are within distance 2 of the bounded square. Write $W$ for local optimum gain. We describe guesses of bounded size, then prove that one branch works. The algorithm evaluates only assignments that pass the original tests. We may anchor the tiny grid at the lower left of the tile and work in translated coordinates. Both this grid and the coarser rotated grids below use half-open cells.
+
+A branch fixes at most a constant number of sites to red and at most a constant number to blue. The following construction bounds these numbers and explains how to find the structure by exhaustive enumeration, without knowing the optimum.
+
+\textbf{Anchors and weights.} Fix a local optimum. In each tiny cell with red sites fix one such red site as an anchor. Set aside rewards covered by the anchors. Assign each remaining gained reward to a nearest red site, breaking ties in site order. Its distance to its assigned site lies in $(1-h,1]$, since the anchor in the same cell does not cover it. Weights of red sites are their numbers of assigned rewards. Even if site labels coincide geometrically, at most one site at any position owns positive weight by this tie rule. The weight sum is at most $W$. Red sites assigned nothing, other than anchors, can safely turn blue when needed.
+
+\textbf{Directional groups.} Partition the directed circle into $8/h$ equal half-open bins (integer count), each of angular width $\pi h/4<h$; write $u$ for a bin's central unit vector. A directed bearing is from site to client. For two distinct positive-weight red sites $s,t$ of a tiny cell, suppose each has an assigned client in the same bin $u$. With $e=(t-s)/\|t-s\|$, the nearest-site inequalities give
+\[
+ |u\cdot e|\le 2h .
+\]
+Indeed if $p$ was assigned to $s$, then $2(p-s)\cdot(t-s)\le\|t-s\|^2$. Divide by $2\|p-s\|\|t-s\|$ and use $\|p-s\|>1-h$, $\|t-s\|<h$, and that bearing and bin center have chord distance at most $h$. Interchange $s,t$ for the other sign. Thus $e$ is within angle $4h$ of a direction perpendicular to $u$, using $\arcsin(2h)\le4h$.
+
+Fix as red every positive-weight site with two assigned bearings at angular distance greater than $20h$ modulo $\pi$. There are at most $(8/h)^2$ per cell: the corresponding pair of bin centers have projective separation greater than $18h$. If two distinct sites had that same pair, the preceding projection bound twice would put those centers within $8h$ modulo $\pi$. Every other positive-weight site can be grouped by its cell and one bin containing an assigned bearing. Every bearing assigned to it is within $21h$ of the group's $u$ modulo $\pi$.
+
+\textbf{Cheap blue guards.} Let $K$ be the number of tiny cells meeting the square and $G=K(8/h)$, an upper bound on the number of groups. Protect the $2qG$ highest-weight remaining red sites by fixing them red (or all if fewer), deleting these from the groups. Each unprotected member has weight at most $W/(2qG)$. In each nonempty remaining group take the two extremes in the direction perpendicular to $u$ (just one for a singleton). Force them blue. Every two members have distinct tangential coordinates by the projection bound, so any unchosen member lies strictly between the extremes. Total weight lost is at most $W/q$. All stated numbers of guesses are constants for fixed $q$.
+
+For a remaining interior member $s$, let $t_+,t_-$ be its two group guards, and let $v$ be the chosen perpendicular to $u$. The normalized displacements to the two guards are within chord distance $4h$ of $v,-v$, respectively, by the projection bound. A test $p$ within 2 of $s$ not covered by the guards has distance in $(2-h,2]$ from $s$. Moreover
+\[
+ 2(p-s)\cdot(t_\pm-s)<\|t_\pm-s\|^2,
+\]
+since $\|p-t_\pm\|>2\ge\|p-s\|$. In other words, after division by
+$2\|p-s\|\|t_\pm-s\|$, the projection of the unit bearing in each
+normalized guard direction is at most $h$. Replacing the two directions
+by $\pm v$ costs at most $4h$. Thus the absolute projection on $v$ is
+at most $5h$. Therefore every such test has bearing within $10h$ of $u$ modulo $\pi$.
+
+\begin{figure}[t]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(354,89)
+\color{grayline}
+\put(28,40){\line(1,0){298}}
+\put(177,6){\line(0,1){78}}
+\put(65,40){\line(0,1){32}}
+\put(289,40){\line(0,1){32}}
+\color{teal}
+\put(65,40){\makebox(0,0){$\boldsymbol{\bullet}$}}
+\put(289,40){\makebox(0,0){$\boldsymbol{\bullet}$}}
+\put(65,26){\makebox(0,0){blue $t_-$}}
+\put(289,26){\makebox(0,0){blue $t_+$}}
+\color{redbrown}
+\put(177,40){\makebox(0,0){$\boldsymbol{\bullet}$}}
+\put(187,30){\makebox(0,0){$s$}}
+\color{navy}
+\put(65,72){\makebox(0,0){$\circ$}}
+\put(289,72){\makebox(0,0){$\circ$}}
+\put(177,72){\makebox(0,0){$\circ$}}
+\put(214,72){\makebox(0,0){rewards}}
+\put(177,6){\makebox(0,0){$\diamond$}}
+\put(231,6){\makebox(0,0){exposed test}}
+\put(163,56){\makebox(0,0){$u$}}
+\put(335,40){\makebox(0,0){$v$}}
+\end{picture}
+\caption{One directional group before and after fixing its extremes.
+A test missed by the guards can point almost opposite to the original
+reward. The relevant direction is therefore taken modulo $\pi$.
+Schematic, not to scale.}
+\end{figure}
+
+Consequently it suffices to enumerate all disjoint pairs of fixed
+red and fixed blue sets with respective cardinalities at most
+\[
+ K\big(1+(8/h)^2\big)+2qG\qquad\text{and}\qquad 2G .
+\]
+The red set includes the anchors, exceptional sites and protected
+sites. The blue set consists of guards. No guessed weights or witness
+assignments are needed.
+
+\section{Giving each variable a single direction}
+
+Partition directions \textbf{modulo} $\pi$ into $m$ equal intervals of width $\eta$, using a shift $j\eta/J$ for $0\le j<J$. For accounting, allow a regular red site to turn blue if its group center is within angular distance $100h$ of an interval boundary. The fraction of shifts that lose a fixed site is at most $200h/\eta+2/J<1/q$. Thus one shift loses at most $W/q$. A fixed direction sees only a periodic window of length $200h$, which contains at most $J(200h/\eta)+2$ indices even when split at a wrap. For every surviving interior member all assigned reward and residual test bearings belong to one interval with clearance at least $79h>16\pi h$.
+
+Here is the actual algorithm after guessing the two fixed sets and the angular shift. It needs no guessed grouping of other sites.
+
+\begin{enumerate}
+\item Remove tests already reached by fixed blue sites. Every unfixed site with no such remaining test within 2 can become fixed red. This cannot endanger any test.
+\item For each other unfixed site consider \emph{all} remaining tests within 2. Classify all these sites simultaneously. If all distances are in $(2-h,2]$ and all bearings modulo $\pi$ are in one interval with clearance at least $16\pi h$, give this site that interval as its \textbf{mode}. Otherwise make it fixed blue. Remove tests newly satisfied by fixed blue sites. Do not reclassify any site.
+\item In each mode use a rotated orthonormal frame whose positive vertical vector is the interval midpoint direction. Place a square lattice of mesh $b$ in that frame; offsets are $ib/J,jb/J$ for $0\le i,j<J$. The same two offset indices may be used in every frame. Force blue any variable whose horizontal or vertical coordinate is within $10/m$ of a lattice line. Remove tests satisfied by these sites. By the same window count in each coordinate, the fraction of offset pairs deleting any particular site is at most $2(20/(mb)+2/J)<1/q$, so a choice loses at most $W/q$. This lattice is separate from the tiny cell grid.
+\item Remove and count once all rewards reached by fixed red sites. Keep for a variable the remaining test incidences within 2, and only reward incidences at distances in $(1-h,1]$ whose bearing modulo $\pi$ lies in its mode with clearance at least $16\pi h$. Other reward incidences are ignored for the moment.
+\end{enumerate}
+
+There exists a branch and a coloring of the remaining variables satisfying every remaining test and retaining counted gain at least $W-3W/q$, including the fixed rewards. Indeed follow the guesses above. Use the reference optimum color on every site left variable. All surviving witnesses satisfy the mode test by the guard argument. If an owner was fixed red, its reward is counted directly. Any newly fixed red site was irrelevant to all tests not served by initial fixed blue sites. For a residual test its original blue witness could not have been fixed red, and if it had become fixed blue the test would already be gone. Hence it is a blue variable still covering the test. This construction loses at most the three listed sums of assigned weights. An incidence to an original blue variable is never filtered out for a residual test.
+
+\section{Removing interactions between different modes}
+
+For each tiny client cell $Q$ and type $r=1$ (reward), $r=2$ (test), collect sites from retained incidences to some client in the cell. A \textbf{channel} is a mode with a sign, specifying the directed half of its projective interval. Assign each listed site its sign from a generating incidence, choosing the first one if necessary. For each channel use its collected list for the entire cell and count physical distance at most $r$ from a site assigned the required color. This only adds genuine incidences; assigned sites keep their single mode and color variable. Sign is consistent: all points of the cell are within $h$ of one another and the originating incidence has length greater than $r-h$, with angular clearance $16\pi h$. For all such points the site-to-query vector differs from the signed vertical displacement of length $r$ by less than $2h+r\eta/2< 6/m$. In particular all queries in the cell belong to the same lattice position relative to this site (see Section~5).
+
+Fix the coloring just proved to exist. Guess, for each cell/type/channel, whether any listed site has the prescribed color. Ignore empty channels. Take any two nonempty channels in \emph{different} modes. Use a separate common frame for this pair. Reverse the central directions as needed to make their separation $\theta$ between $\eta$ and $\pi/2$. Put the two coordinate axes at angles $\pm\pi/4$ to their bisector; choose signs according to the actual directed channels. Thus one channel's generating incidences are within $\pi/4-16\pi h$ of a signed vertical direction and the other's within the same angle of a signed horizontal direction: for the generating incidences the nearest bisector gap is at least $\theta/2-\eta/2+16\pi h$, and the far edge lies at most $\theta/2+\eta/2<\pi/2-16\pi h$ from the bisector.
+
+For a vertical-channel site $(a,d)$ with queries above it, coverage is $y\le d+\sqrt{r^2-(x-a)^2}$. For the negative sign use $y\ge d-\sqrt{r^2-(x-a)^2}$. On the horizontal projection of the closure of $Q$, $|x-a|\le r\sin(\pi/4-16\pi h)+h<r/\sqrt2$ by the mean value theorem: the sine gap up to $\pi/4$ is at least $16\pi h/\sqrt2$. This estimate uses the generating incidence to measure $x-a$ and at most $h$ further horizontal variation. The vertical sign remains fixed as the query varies. The absolute derivative is $|x-a|/\sqrt{r^2-(x-a)^2}<1$ throughout the compact projection, so the arcs have Lipschitz constants strictly below 1. Take the maximum of upper arcs, or the minimum of lower arcs, over listed sites of the required color. The resulting boundary $y=f(x)$ is still strictly contractive. The other channel similarly has boundary $x=g(y)$. Clamp inputs to the respective closed projection intervals, extending both functions to all of $\mathbb R$ with the same constants.
+
+There is a unique pair $y_*=f(x_*),\,x_*=g(y_*)$ by contraction: $g\circ f$ has a unique fixed point on $\mathbb R$. For any client $(x,y)$ of the cell, if $|y-y_*|\ge|x-x_*|$, its side of the vertical channel boundary (including equality) is determined by the sign of $y-y_*$. Indeed $|f(x)-y_*|<|y-y_*|$ except at the common fixed point. Otherwise the horizontal channel status is determined by the sign of $x-x_*$. Guessing the ranks of $x_*+y_*$ and $x_*-y_*$ among query values $x+y$ and $x-y$, including equalities, therefore suffices. The signs of $(x+y)-(x_*+y_*)$ and $(x-y)-(x_*-y_*)$ determine the larger absolute displacement and its sign. More precisely, for the signs $P,Z\in\{-1,0,1\}$ in this order, use
+\[
+\begin{array}{c|c}
+  \text{condition} & \text{certified comparison}\\ \hline
+  P=Z=0 & y=f(x)\quad\text{and}\quad x=g(y)\\
+  PZ\le0,\ (P,Z)\ne(0,0) & \sgn(y-f(x))=\sgn(P-Z)\\
+  PZ>0 & \sgn(x-g(y))=\sgn(P+Z).
+\end{array}
+\]
+Apply the appropriate weak comparison for the sign of the channel.
+If the cell has $N$ queries of the given type, each rank has at most
+$2N+1$ choices: a query value or a gap, including both tails.
+No algebraic envelope intersection is computed.
+
+Make these two rank guesses for \emph{every pair of nonempty signed
+channels with distinct modes}, not just one pair per two modes. Each
+such pair now has at least one endpoint determined for each query. Reject a branch if two certificates for the same channel and query disagree; if any channel is known to cover, assign the query to one such channel's mode using a fixed order. Otherwise discard known-false channels: the remaining channels, if any, are in a single mode. Assign the query to that mode; if none remain drop a reward or reject a test. \textbf{No guessed coverage is credited or relied upon for feasibility.} The next step checks assigned queries with real incidences. The guessed flags and ranks route queries only; even a coloring that no longer realizes the guesses can safely be used. In the correct branch this assignment preserves every test and every counted reward of the reference coloring.
+
+\section{The path property}
+
+Within one mode, put variable sites and assigned queries in the mode's mesh-$b$ lattice cells. For a query of type $r$ in lattice cell $(i,j)$, allow all variables of this mode in cells $(i,j-r/b)$ and $(i,j+r/b)$, using actual radius $r$ and the required color. This contains all earlier channel incidences: the coordinate errors are less than $6/m$, the site was farther than $10/m$ from every lattice line, and $r/b$ is an integer. It only adds valid coverage. Empty cells offer no variables.
+
+Form a simple graph on occupied variable cells, joining the two alternatives for each query with both cells occupied. There are no cross-column edges. Within a column and a residue of the vertical index modulo $2/b$, a reward edge joins successive lattice slots. A test edge joins slots two apart but the intermediate slot is empty: that slot contains the test point, so a site inside it would be within $\sqrt2 b<1$, contradicting vulnerability. Hence every edge joins consecutive \emph{occupied} slots. This is a forest of paths, including isolated vertices.
+
+\begin{figure}[ht]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(345,64)
+\color{grayline}
+\put(41,30){\line(1,0){262}}
+\color{navy}
+\put(41,30){\makebox(0,0){$\bullet$}}
+\put(128,30){\makebox(0,0){$\bullet$}}
+\put(215,30){\makebox(0,0){$\circ$}}
+\put(302,30){\makebox(0,0){$\bullet$}}
+\put(41,13){\makebox(0,0){$j$}}
+\put(128,13){\makebox(0,0){$j+32$}}
+\put(215,13){\makebox(0,0){$j+64$ (empty)}}
+\put(302,13){\makebox(0,0){$j+96$}}
+\color{redbrown}
+\qbezier(41,33)(84,59)(128,33)
+\put(85,55){\makebox(0,0){reward}}
+\color{teal}
+\qbezier(128,33)(215,59)(302,33)
+\put(215,55){\makebox(0,0){test}}
+\end{picture}
+\caption{A column in a fixed row residue class, drawn horizontally.
+A test spanning two slots rules out occupation of the intermediate
+slot. A filled dot is an occupied site cell, not a chosen color.}
+\end{figure}
+
+Merge all queries with the same pair of incident cells into one list. Its radius, required color and signs are determined by the cell positions: the gap is $2r/b$ in indices, or $2r$ between the cell origins. For one-cell lists additionally group by radius and sign. For empty lists of eligible cells, discard a reward or reject a test. Sort the queries of each list by horizontal coordinate with fixed ties; sort the variables of each occupied cell the same way.
+
+\section{A pointer dynamic program}
+
+For a fixed coloring, consider one query list and one of its incident cells. All variables in the cell are to the same vertical side of all its queries and the horizontal coordinate differences are at most $b$. For the prescribed color, take as witness at each query the site maximizing the upper arc (or reflect vertically for sites above). Use the first site on ties. If the color is absent use a permanent dummy at position $0$, which is not a site and never covers. Real sites have ranks $1,2,\ldots$ in the sorted order. The witness covers exactly when some eligible site of that cell covers. Witness indices along the list are nondecreasing: for $a_1<a_2$ the difference of the second upper arc minus the first is increasing in $x$ by strict concavity of $\sqrt{r^2-x^2}$. For equal abscissae the difference is constant. Hence an earlier maximizer cannot move left at a later abscissa; tied query coordinates have the same choice.
+
+The DP keeps a pointer per occupied cell, initially at the dummy, and records the chosen color when the pointer is real. It also keeps the next query index of every list. An advance moves one site pointer to the next site, choosing either color. A query step uses the current site or sites of a list to process its next query. A test step is permitted only with a current blue witness within 2. A reward scores one if at least one current red witness is within 1, else zero. All steps increase one index. Take a maximum weight path to completion of every query and site list, keeping predecessors. Save only the largest accumulated score for a state: the remaining transitions depend on no earlier color. Along each DP trajectory the chosen colors are consistent since a site is never revisited.
+
+Conversely, every fixed coloring satisfying all tests in the restricted lists permits a trajectory using the envelope witnesses. At each occupied cell, place its site-advance events in order and insert the processing events of each incident list while their witness site is current, respecting that list's order. This is possible by monotonicity (dummy events before any advance). At neighboring cells the shared events are exactly the queries of one merged list and have the same order. These local schedules can be interleaved: inductively remove a leaf, merge the remainder, and insert the leaf-private events in the gaps before, between and after the shared events. Different components concatenate. Thus a trajectory realizing all covered queries exists, and the DP is exact for the retained objective. This is a statement about the restricted lists.
+Coverage by unlisted incidences can only increase actual gain.
+Since each remaining site belongs to just one mode and each remaining
+client is routed at most once, independently maximizing in all modes
+and adding the fixed rewards cannot double count a client. Reject this branch if any mode has no complete trajectory.
+
+\section{Complexity and scope}
+
+\paragraph{Algorithm in brief.} The following loops describe the order
+of choices. Only nonempty bounded squares have to be visited.
+
+\begin{enumerate}
+\item Check the all-blue assignment. For each outer shift fix its blue
+strip, delete satisfied tests, and partition the remaining queries by
+the retained sites they can use.
+\item In each tile start with an all-blue local candidate. Enumerate the
+two disjoint sets up to the caps of Section~2, one angular shift and two
+lattice indices. Apply the four classification steps of Section~3.
+\item For each resulting collection of signed channels, enumerate the
+nonempty flags and two ranks per transverse pair in every client
+cell and type. Apply the comparison table and route or discard each query
+as in Section~4.
+\item Solve the independent mode problems of Sections~5--6, reconstruct
+the site colors and check the actual gains. Discard failed branches.
+Keep the best candidate in each tile independently. Return the best
+assembled coloring over the outer shifts.
+\end{enumerate}
+
+\paragraph{Running time.} All guesses per bounded square are polynomial for fixed $q$: fixed-site counts depend only on $q$; the number of tiny client cells and possible channel pairs is a function of $q$, each using polynomially many ranks. Each mode has a bounded number of mesh cells because the tile together
+with its two-unit neighborhood is bounded in every frame. With $A$ occupied
+cells and $B$ nonempty lists there are at most
+$(2N+1)^A(N+1)^B$ states for $N$ total sites and clients in this tile.
+Each step advances a pointer, with at most $2A+B$ choices. The list
+grouping gives $B\le A^2+4A$. Thus the exponent depends on $q$ but
+not on the input size. The work across tiles is a sum, not a product of their numbers of guesses. The returned gain is at least $(1-1/q)(1-3/q)\,\mathrm{OPT}\ge(1-4/q)\,\mathrm{OPT}$.
+
+Half-open cells and fixed tie-breaking suffice. The angles used by the algorithm are rational multiples of $\pi$, with denominators depending only on $q$; rotation matrices and classification rays have fixed algebraic entries. All branch tests are exact comparisons of rational numbers or fixed-field expressions: use signed cross products against fixed rays, and lattice translations relative to a local origin. The algorithm does not need a true optimal coloring for its structural guesses, does not locate an unknown envelope fixed point, and checks physical coverage by squared distances. For a fixed $q$, these algebraic constants lie in one fixed real
+number field. Comparisons and floors are polynomial in the bit lengths:
+represent elements in a fixed power basis, test zero exactly, and
+use the sign at the fixed real embedding for nonzero elements.
+Equivalently, root isolation in bounded degree suffices. After the
+outer translation the rotated coordinates are bounded in terms of $q$.
+The auxiliary angular distances $20h$ and $100h$ occur
+only in the analysis; the tested clearance $16\pi h$ is a rational
+multiple of $\pi$. Thus the running time is polynomial in input bit
+length for fixed $q$. The exponent and constants are not intended to
+be practical. This proves Theorem~\ref{thm:main}.
+
+\paragraph{Tightness of the approximation threshold.} A polynomial exact solver would imply ${\mathsf P}={\mathsf{NP}}$ by the one-unit gap in the companion Clique reduction \cite{companion} (no parameterized hypothesis needed). Thus the infimum factor is 1 and, unless ${\mathsf P}={\mathsf{NP}}$, is approached but not attained. Moreover an FPTAS would, at
+$\epsilon=1/(2n+2)$ for $n$ clients, yield a feasible integer gain
+$g$ satisfying $\OPT-g\le\epsilon g<1$ in polynomial time, hence an
+exact optimum. This argument does not exclude an EPTAS.
+
+
+\clearpage
+\section*{Verification and scope}
+
+The accompanying Lean~4 development verifies the algebra of nearest
+witnesses and guards, the discrete shift counts and charging
+inequalities, the reference-coloring feasibility implication, the arc
+and two-rank separation lemmas, the lattice path property and monotone
+witness scheduling, and the final ratio and integer-gap arithmetic.
+The geometric branch choices, their assembly into an algorithm and the
+bit-complexity argument are mathematical proofs in this paper, not a
+claim of end-to-end executable verification. The exact Python programs
+check finite instances of the lemmas and the pointer DP; they do not
+replace the proof or run the full large-constant PTAS.
+
+\paragraph{Where the main interfaces enter.}
+The relative-coordinate guard bound uses squared Euclidean distances,
+strict misses and two opposite tangential displacements.
+The discrete shift calculation counts integer residues in a translated
+interval and charges every lost client to a single owner. In the branch
+calculation the eligibility of each uncharged owner is a hypothesis;
+it is supplied by Sections~2--3. For the disk envelopes, the formal
+condition is $2(x-a)^2<r^2$ after clamping, supplied by Section~4.
+Two finite cuts then certify one of the two channel comparisons at every
+query in that cell. For the pointer schedules the shared events must
+have a common order. This is why all two-cell lists for the same pair
+are merged, rather than sorted independently by type.
+The source files expose these hypotheses explicitly.
+
+\paragraph{Finite cross-checks.}
+The exact tests include rational groups with both exposed and
+guard-covered test contacts, clamped envelope comparisons with one or
+both ranks tied, and a comparison of the pointer dynamic program with
+all site colorings on small lists. Another test checks finite shifts
+and weighted charging. The executable verification guide records the
+dimensions and outputs of these tests. In particular a lack of small
+counterexamples is not a bound on larger instances.
+
+\paragraph{Methods.} AI assistance was used in mathematical exploration,
+drafting, formalization and checks. This is a research manuscript,
+not a claim of external peer review.
+
+\begin{thebibliography}{9}
+
+\bibitem{report}
+S.~Bandyapadhyay.
+Covering by Double Disks, \S5.1, p.~75, in
+\emph{Computational Geometry}, Dagstuhl Seminar 25201,
+Dagstuhl Reports 15(5), 2025.
+\href{https://doi.org/10.4230/DagRep.15.5.64}{doi:10.4230/DagRep.15.5.64}.
+
+\bibitem{wads}
+S.~Bandyapadhyay and E.~Mitchell.
+Approximation and Parameterized Algorithms for Covering with Disks of
+Two Types of Radii. WADS 2025, 7:1--7:14.
+\href{https://doi.org/10.4230/LIPIcs.WADS.2025.7}{doi:10.4230/LIPIcs.WADS.2025.7}.
+
+\bibitem{li}
+J.~Li and Y.~Jin.
+A PTAS for the Weighted Unit Disk Cover Problem.
+\href{https://arxiv.org/abs/1502.04918}{arXiv:1502.04918}.
+
+\bibitem{companion}
+Y.~Wang. When the optimum size is not given: a parameter separation for
+double disks. Companion manuscript on Dagstuhl Seminar~25201, \S5.1,
+Question~2, 2026.
+\end{thebibliography}
+\end{document}

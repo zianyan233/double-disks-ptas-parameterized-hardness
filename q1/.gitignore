@@ -1,0 +1,11 @@
+.lake/
+*.olean
+*.ilean
+*.trace
+*.aux
+*.log
+!verification/clean.log
+*.out
+*.pyc
+__pycache__/
+.DS_Store

@@ -1,0 +1,14 @@
+{
+  "active_chains": 17,
+  "angle_losses": 2,
+  "angular_probes": 4716800,
+  "complete_chains": 54,
+  "empty_after_guard": 37,
+  "guard_losses": 472,
+  "guard_sets": 91072,
+  "labels": 32629,
+  "lattice_losses": 2,
+  "lattice_probes": 9300600,
+  "outer_probes": 1141344,
+  "top_cases": 20672
+}

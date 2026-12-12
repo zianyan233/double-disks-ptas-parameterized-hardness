@@ -1,0 +1,11 @@
+{
+  "chains": 108,
+  "exposed": 4752,
+  "exposed_contact": 2304,
+  "exposed_opposite_sign": 2376,
+  "exposed_strict": 2448,
+  "hard_contacts": 44928,
+  "hit_by_guard": 40176,
+  "private_boundary_rewards": 504,
+  "tangent_checks": 2520
+}

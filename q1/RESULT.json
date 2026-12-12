@@ -1,0 +1,56 @@
+{
+  "status": "SOLVED",
+  "headline": "Dagstuhl 25201 section 5.1 Q1: a PTAS for the number of distinct clients served by radius-1 disks, with mandatory coverage by the selected radii 1 or 2.",
+  "model": "Deterministic polynomial bit complexity for fixed accuracy, rational planar coordinates, closed disks, one radius per prescribed access point.",
+  "theorems": [
+    "For each fixed integer q >= 5, a polynomial-time algorithm detects infeasibility or achieves q * gain >= (q-4) * OPT.",
+    "A factor 1+epsilon follows for q >= 4(1+epsilon)/epsilon. The infimum factor is 1.",
+    "Unless P=NP there is no exact polynomial-time algorithm or FPTAS, using the companion Q2 Clique reduction."
+  ],
+  "limits": [
+    "The statement is for the specified radii 1 and 2, not for arbitrary pairs. No EPTAS conclusion.",
+    "Lean checks structural lemmas and interfaces. The assembly of the geometric branch and the bit-cost analysis are paper proofs. The scripts check finite components, not the full asymptotic enumeration.",
+    "Unrefereed mathematical manuscript; the status describes the result argued in the manuscript, not external validation or a priority claim."
+  ],
+  "lean_files": [
+    "lean/Accounting.lean",
+    "lean/Combiner.lean",
+    "lean/Contract.lean",
+    "lean/Envelope.lean",
+    "lean/Guards.lean",
+    "lean/Lattice.lean",
+    "lean/PathBridge.lean",
+    "lean/Pointer.lean",
+    "lean/Protection.lean",
+    "lean/Ranks.lean",
+    "lean/Schedule.lean",
+    "lean/Shift.lean",
+    "verification/Test.lean"
+  ],
+  "verify_cmd": "python3 -B verify.py",
+  "requirements": {
+    "python": "3.10+",
+    "lean": "4.33.1",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "environment": "Lean on PATH; Mathlib and its dependencies on LEAN_PATH"
+  },
+  "verification": {
+    "exit_code": 0,
+    "lean_reports": 102,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "exact_tests": [
+      "verification/model_audit.json",
+      "verification/guard_audit.json",
+      "verification/rank_audit.json",
+      "verification/path_audit.json",
+      "verification/audit_shifts.json"
+    ],
+    "cold_replay_log": "verification/clean.log",
+    "log_sha256": "4a8a5800ea9600fbc078efbec8860db5f3525bf5f76141ff2c5c2b9b9aa8affa",
+    "independent_replay": "exit 0; byte-identical stdout"
+  }
+}

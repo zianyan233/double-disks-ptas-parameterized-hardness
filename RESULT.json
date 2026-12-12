@@ -1,0 +1,90 @@
+{
+  "status": "SOLVED",
+  "headline": "Dagstuhl 25201 section 5.1: a PTAS for double disks and a separation between unknown optimum support, promised support and a hard budget.",
+  "model": "Deterministic bit complexity on rational planar coordinates with binary encoding. Each prescribed access point receives radius 1 or 2; the closed disks must cover all clients. Gain counts distinct clients reached at radius 1. Q1 fixes the accuracy; Q2 distinguishes what bound is supplied.",
+  "scope": "This is the conclusion argued in two unrefereed manuscripts. The barriers are conditional on the explicitly stated complexity-class assumptions; no unconditional separation, peer approval, or priority claim.",
+  "theorems": [
+    "For each fixed integer q >= 5, a polynomial-time algorithm detects infeasibility or achieves q * gain >= (q-4) * OPT.",
+    "A factor 1+epsilon follows for q >= 4(1+epsilon)/epsilon. The infimum factor is 1.",
+    "Unless P=NP there is no exact polynomial-time algorithm or FPTAS, using the companion Q2 Clique reduction.",
+    "For every nontrivial Clique instance with target r, put s=2r+2. The construction has optimum gain L+1 for YES, and L with unique support of size 10s^2-2s for NO.",
+    "A one-sided deadline decides Clique in FPT time given any exact, unsupplied-bound optimizer with running time f(kappa)*poly(input), even if kappa is the support size of any chosen optimum.",
+    "Given k and the promise that an optimum uses at most k small disks, unrestricted-output optimization is FPT. Testing the promise or imposing the hard budget is W[1]-hard."
+  ],
+  "parts": [
+    {
+      "question": 1,
+      "paper": "q1/paper/main.pdf",
+      "result": "q1/RESULT.json",
+      "log": "q1/verification/clean.log"
+    },
+    {
+      "question": 2,
+      "paper": "q2/paper/main.pdf",
+      "result": "q2/RESULT.json",
+      "log": "q2/verification/clean.log"
+    }
+  ],
+  "lean_files": [
+    "q1/lean/Accounting.lean",
+    "q1/lean/Combiner.lean",
+    "q1/lean/Contract.lean",
+    "q1/lean/Envelope.lean",
+    "q1/lean/Guards.lean",
+    "q1/lean/Lattice.lean",
+    "q1/lean/PathBridge.lean",
+    "q1/lean/Pointer.lean",
+    "q1/lean/Protection.lean",
+    "q1/lean/Ranks.lean",
+    "q1/lean/Schedule.lean",
+    "q1/lean/Shift.lean",
+    "q1/verification/Test.lean",
+    "q2/lean/DiskSentinel.lean",
+    "q2/lean/DiskDomains.lean",
+    "q2/lean/DiskMicro.lean",
+    "q2/lean/DiskHalf.lean",
+    "q2/lean/DiskTable.lean",
+    "q2/lean/DiskDrift.lean",
+    "q2/lean/DoubleDisksScore.lean",
+    "q2/lean/DoubleDisksGrid.lean",
+    "q2/lean/DoubleDisksClients.lean",
+    "q2/lean/DoubleDisksInstance.lean",
+    "q2/lean/DoubleDisksRuntime.lean",
+    "q2/lean/DoubleDisksMinimum.lean",
+    "q2/lean/DiskActivation.lean",
+    "q2/lean/DiskTransfer.lean",
+    "q2/verification/Test.lean"
+  ],
+  "verify_cmd": "python3 -B verify.py",
+  "requirements": {
+    "python": "3.10+",
+    "lean": "4.33.1",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "environment": "Lean on PATH; Mathlib and its dependencies on LEAN_PATH"
+  },
+  "verification": {
+    "exit_code": 0,
+    "lean_source_modules": 26,
+    "combined_checks": 2,
+    "lean_reports": 181,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "exact_tests": [
+      "q1/verification/model_audit.json",
+      "q1/verification/guard_audit.json",
+      "q1/verification/rank_audit.json",
+      "q1/verification/path_audit.json",
+      "q1/verification/audit_shifts.json",
+      "q2/verification/extension.json",
+      "q2/verification/score_audit.json",
+      "q2/verification/geometry_audit.json"
+    ],
+    "cold_replay_log": "verification/clean.log",
+    "log_sha256": "e8b2ae356adf141012ae9e808e06af32e31c99e81c46e4b80d7485a44ae8bfb6",
+    "independent_replay": "Each part passed an additional separate replay with byte-identical stdout. The root verifier also rebuilds both and compares them against the recorded outputs.",
+    "boundary": "Lean checks structural results at interfaces. Geometric assembly, Turing-model analysis, external hardness and the Q2 supplied-bound appendices are ordinary mathematical proofs. Exact finite runs are cross-checks, not universal proofs."
+  }
+}

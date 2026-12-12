@@ -1,0 +1,19 @@
+{
+  "checks": {
+    "branches": 1003723,
+    "charged_losses": 213808,
+    "duplicate_site_inputs": 1155,
+    "feasible": 1113,
+    "infeasible": 538,
+    "instances": 1651,
+    "optima": 7381,
+    "physical_assignments": 20803
+  },
+  "fixture": {
+    "0": 0,
+    "1": 3,
+    "2": 1,
+    "4": 1,
+    "6": 2
+  }
+}

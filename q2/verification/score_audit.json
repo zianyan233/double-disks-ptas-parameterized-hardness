@@ -1,0 +1,8 @@
+{
+  "assignments": 1251984,
+  "clock_cases": 72642,
+  "locally_feasible": 84910,
+  "lock_feasible": 71486,
+  "networks": 171,
+  "yes_timeouts": 11238
+}

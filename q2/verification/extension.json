@@ -1,0 +1,53 @@
+{
+  "full_domains": {
+    "APs": 2162,
+    "bridge": 96,
+    "clients": 10265,
+    "cycle": 1904,
+    "exclusive": 1737,
+    "fall": 672,
+    "force": 336,
+    "hub": 336,
+    "layouts": 9,
+    "links": 768,
+    "lock": 1568,
+    "order": 144,
+    "pairs": 4558278,
+    "private": 3136,
+    "spur": 336
+  },
+  "grid": {
+    "endpoint_tuples": 39974,
+    "no": 108,
+    "ordered_labels": 21424,
+    "yes": 96
+  },
+  "path": {
+    "L": 7104,
+    "active_gain": null,
+    "active_support": null,
+    "clients": 57281,
+    "fallback_support": 624,
+    "sites": 3760,
+    "tested_pairs": 875863
+  },
+  "raw": {
+    "L": 32,
+    "assignments": 2097152,
+    "at_fallback": 1,
+    "at_optimum": 1,
+    "clients": 113,
+    "feasible": 641,
+    "optimum": 33,
+    "sites": 21
+  },
+  "triangle": {
+    "L": 7296,
+    "active_gain": 7297,
+    "active_support": 2720,
+    "clients": 57569,
+    "fallback_support": 624,
+    "sites": 3856,
+    "tested_pairs": 900919
+  }
+}

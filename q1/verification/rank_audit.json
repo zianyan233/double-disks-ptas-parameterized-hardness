@@ -1,0 +1,15 @@
+{
+  "channels": {
+    "admissible": 4617,
+    "covered": 4313,
+    "without_mode": 64
+  },
+  "ranks": {
+    "both_tie": 784,
+    "clamped": 94080,
+    "horizontal": 104720,
+    "one_tie": 17920,
+    "queries": 226576,
+    "vertical": 122640
+  }
+}

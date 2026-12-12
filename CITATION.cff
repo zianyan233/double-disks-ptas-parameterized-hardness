@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use the manuscripts or their verification artifacts, please cite this work."
+type: software
+title: "Covering by double disks: approximation and parameterized complexity"
+authors:
+  - family-names: "Wang"
+    given-names: "Yuanhongde"
+    orcid: "https://orcid.org/0009-0002-0915-1481"
+repository-code: "https://github.com/zianyan233/double-disks-ptas-parameterized-hardness"
+url: "https://github.com/zianyan233/double-disks-ptas-parameterized-hardness/blob/main/paper/main.pdf"
+license: MIT
+keywords:
+  - computational geometry
+  - approximation algorithms
+  - parameterized complexity
+  - disk covering
+  - Lean 4
+preferred-citation:
+  type: unpublished
+  title: "Covering by double disks: approximation and parameterized complexity"
+  authors:
+    - family-names: "Wang"
+      given-names: "Yuanhongde"
+      orcid: "https://orcid.org/0009-0002-0915-1481"
+  year: 2026
+  url: "https://github.com/zianyan233/double-disks-ptas-parameterized-hardness/blob/main/paper/main.pdf"

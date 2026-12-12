@@ -1,0 +1,57 @@
+{
+  "status": "SOLVED",
+  "headline": "Dagstuhl 25201 section 5.1 Q2: an exact optimizer without an input bound, FPT in the small support of an optimum, would imply FPT = W[1].",
+  "model": "Deterministic binary bit complexity, rational planar coordinates, radii 1 and 2, all clients served; maximize distinct clients covered at radius 1.",
+  "theorems": [
+    "For every nontrivial Clique instance with target r, put s=2r+2. The construction has optimum gain L+1 for YES, and L with unique support of size 10s^2-2s for NO.",
+    "A one-sided deadline decides Clique in FPT time given any exact, unsupplied-bound optimizer with running time f(kappa)*poly(input), even if kappa is the support size of any chosen optimum.",
+    "Given k and the promise that an optimum uses at most k small disks, unrestricted-output optimization is FPT. Testing the promise or imposing the hard budget is W[1]-hard."
+  ],
+  "limits": [
+    "Conditional lower bound, not an unconditional class separation or two-sided many-one hardness of the unknown-support problem.",
+    "The local geometry and counting proofs and the deadline use Lean; matching the coordinate families to Layout and Realizes, bit complexity, external source hardness and both appendices are ordinary proofs.",
+    "Not a result about the approximation question or unrestricted real RAM."
+  ],
+  "lean_files": [
+    "lean/DiskSentinel.lean",
+    "lean/DiskDomains.lean",
+    "lean/DiskMicro.lean",
+    "lean/DiskHalf.lean",
+    "lean/DiskTable.lean",
+    "lean/DiskDrift.lean",
+    "lean/DoubleDisksScore.lean",
+    "lean/DoubleDisksGrid.lean",
+    "lean/DoubleDisksClients.lean",
+    "lean/DoubleDisksInstance.lean",
+    "lean/DoubleDisksRuntime.lean",
+    "lean/DoubleDisksMinimum.lean",
+    "lean/DiskActivation.lean",
+    "lean/DiskTransfer.lean",
+    "verification/Test.lean"
+  ],
+  "verify_cmd": "python3 -B verify.py",
+  "requirements": {
+    "python": "3.10+",
+    "lean": "4.33.1",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "environment": "Lean on PATH; Mathlib and its dependencies on LEAN_PATH"
+  },
+  "verification": {
+    "exit_code": 0,
+    "lean_reports": 79,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "exact_tests": [
+      "verification/extension.json",
+      "verification/score_audit.json",
+      "verification/geometry_audit.json"
+    ],
+    "cold_replay_log": "verification/clean.log",
+    "log_sha256": "2351bd113502bc453a3e17bfbf0d20ff169b531013463d5612112463c0e8e225",
+    "independent_replay": "exit 0; byte-identical stdout"
+  },
+  "scope": "The unknown-support answer is conditional on FPT not equal to W[1], not an unconditional separation. Q1 is addressed in the companion paper. This is the conclusion of the mathematical manuscript, not an external acceptance or priority claim."
+}

@@ -1,0 +1,18 @@
+{
+  "nominal": {
+    "comparisons": 37375,
+    "margins": [
+      1244,
+      196,
+      2100
+    ],
+    "probes": 65,
+    "sites": 23
+  },
+  "rational": {
+    "clients": 9607,
+    "distances": 4595801,
+    "instances": 7,
+    "sites": 1961
+  }
+}
